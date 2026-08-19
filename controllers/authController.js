@@ -39,6 +39,17 @@ const authController = {
       res.status(401).json({ message: error.message });
     }
   },
+  getMe: async (req, res) => {
+    try {
+      const admin = await Admin.findById(req.admin._id);
+      if (!admin) {
+        return res.status(404).json({ message: "Admin not found" });
+      }
+      res.json({ data: admin });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+  },
 };
 
 module.exports = authController;

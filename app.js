@@ -4,6 +4,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
+const uploadRoutes = require("./routes/uploadRoutes");
 require("dotenv").config();
 
 const app = express();
@@ -24,5 +25,8 @@ app.use("/api/auth", authRoutes);
 
 // project routes
 app.use("/api/projects", projectRoutes);
+
+// upload routes
+app.use("/api/upload", uploadRoutes);
 
 module.exports = app;

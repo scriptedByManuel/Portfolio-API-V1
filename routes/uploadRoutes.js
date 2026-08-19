@@ -20,3 +20,5 @@ router.post('/upload', authMiddleware, uploadImg.single('image'), check("image")
     return true;
   }),
   errorMessage, upload)
+
+module.exports = router;
